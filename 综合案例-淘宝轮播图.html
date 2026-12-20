@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./iconfont/iconfont.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        li{
+            list-style: none;
+        }
+
+        .banner{
+            position: relative;
+            margin: 100px auto;
+            height: 315px;
+            width: 564px;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+         
+        /* 图片 */
+        .banner img{
+            width: 564px;
+            height: 315px;
+            /* border-radius: 12px; */
+            /* vertical-align: middle; */
+            display: block;
+        }
+
+        .banner .slides{
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .banner .slides li{
+            flex-shrink: 0;
+        }
+
+        /* 箭头 */
+        .banner .prev,
+        .banner .next{
+            /* /隐藏 */
+            display: none;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 30px;
+            background-color: rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            color: #fff;
+            line-height: 30px;
+            text-align: center;
+            z-index: 2;
+        }
+
+        /* /鼠标滑到banner区域，箭头要显示display：block */
+        .banner:hover .prev,
+        .banner:hover .next{
+            display: block;
+        }
+
+        .banner .prev{
+            left: 0;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .banner .next{
+            right: 0;
+            border-radius: 15px 0 0 15px;
+        }
+
+        .banner .dots{
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .banner .dots li{
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255,255,255,0.4);
+            border-radius: 50%;
+            margin-right: 6px;
+            cursor: pointer;
+        }
+
+        .banner .dots .active{
+            background-color: #fff;
+            transform: scale(1.2);
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <!-- 图 ul嵌套li -->
+         <ul class="slides">
+            <li><a href="#"><img src="./TB1.jpg" alt=""></a></li>
+            <li><a href="#"><img src="./TB2.jpg" alt=""></a></li>
+            <li><a href="#"><img src="./TB3.jpg" alt=""></a></li>
+         </ul>
+         <!-- 箭头 -->
+          <!-- 上一张 prev-->
+          <a href="javascript" class="prev"></a>
+          <!-- 下一张 next-->
+          <a href="javascript" class="next"></a>
+        <!-- 圆点 -->
+         <ul class="dots">
+            <li class="active"></li>
+            <li></li>
+            <li></li>
+         </ul>
+    </div>
+    <script>
+        // 获取元素
+        const banner = document.querySelector('.banner');
+        const slides = document.querySelector('.slides');
+        const dots = document.querySelectorAll('.dots li');
+        const prev = document.querySelector('.prev');
+        const next = document.querySelector('.next');
+        
+        // 动态获取 banner 的宽度，不写死，更安全
+        const width = banner.clientWidth || 564; 
+        let index = 0; // 当前图片的索引
+
+        // 核心函数：切换到第 i 张
+        function go(i) {
+            const count = slides.children.length; // 图片数量
+            index = (i + count) % count; // 取模，实现首尾循环
+            // 移动轨道
+            slides.style.transform = `translateX(${-index * width}px)`;
+            // 更新圆点状态
+            dots.forEach((dot, k) => {
+                dot.classList.toggle('active', k === index);
+            });
+        }
+
+        // 点击下一张
+        next.addEventListener('click', function(e) {
+            e.preventDefault(); // 阻止 a 标签的默认行为
+            go(index + 1);
+        });
+
+        // 点击上一张
+        prev.addEventListener('click', function(e) {
+            e.preventDefault(); // 阻止 a 标签的默认行为
+            go(index - 1);
+        });
+
+        // 点击圆点
+        dots.forEach((dot, k) => {
+            dot.addEventListener('click', function() {
+                go(k);
+            });
+        });
+
+        // 自动播放 (可选，如果想取消自动播放，把下面这段删掉即可)
+        let timer = setInterval(() => { go(index + 1); }, 2500);
+        banner.addEventListener('mouseenter', () => clearInterval(timer));
+        banner.addEventListener('mouseleave', () => {
+            timer = setInterval(() => { go(index + 1); }, 2500);
+        });
+    </script>
+
+
+
+</body>
+</html>

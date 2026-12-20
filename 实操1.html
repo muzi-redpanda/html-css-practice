@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网易新闻卡片</title>
+    <style>
+        .body {
+            background-color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Microsoft YaHei",Arial, sans-serif;
+        }
+        .card {
+            width: 300px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            box-shadow: 0 4px 5px rgba(0, 0, 0, 2);
+            margin:0 auto;
+            background-color: #fff;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .card h3{
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3::before{
+            content: "";
+            display: inline-block;
+            width: 3px;
+            height: 18px;
+            background-color: #de2626;
+            margin-right: 6px;
+            border-radius: 2px;
+        }
+
+        .card p{
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+            text-indent: 2em;
+            margin-bottom: 10px;
+        }
+
+        .card p:last-of-type{
+            border-bottom: 2px solid #ffd700;
+            padding-bottom: 8px;
+        }
+
+        .card a{
+            font-size: 13px;
+            color: #de2626;
+            text-decoration: none;
+            text-align: right;
+            display: block;
+        }
+
+        .card a:hover {
+            color: #b01e1e;
+            text-decoration: underline;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="card"> 
+        
+        <img src="./OIP-C.webp" alt="">
+
+        <h3>人工智能改变未来生活</h3>
+
+        <p>国防部新闻发言人张晓刚大校表示，仁爱礁是南沙群岛的一部分，是中国固有领土。菲方军舰非法坐滩，严重侵犯中方主权，违反包括联合国宪章在内的国际法，早就应该被拖走。</p>
+        
+        <a href="#">阅读全文 </a>
+    
+    </div>
+</body>
+</html>

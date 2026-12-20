@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 第一个p标签文字颜色是红色 */
+        /* 既又的关系:既是p标签,又是有box 类 */
+        p.box{
+            /*/ p.box只有p标签才变色,下面p和div都有 box,要想让他们都变色,可以是.box */
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <p class="box">p标签,使用了类选择器box</p>
+    <p>p标签</p>
+    <div class="box">div标签,使用了类选择器</div>
+</body>
+</html>
